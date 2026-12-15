@@ -3,8 +3,9 @@
   "Author": "Lo017",
   "ApplicableVersion": "any",
   "RepoUrl": "https://github.com/Lo017/DomanIchihime",
+  "IconUrl": "https://raw.githubusercontent.com/Lo017/DomanIchihime/main/images/icon.png",
   "Tags": ["麻将", "多玛方城战", "金碟", "mahjong", "doman", "mortal"],
   "Punchline": "多玛方城战 AI 辅助，提供出牌建议、牌效分析和听牌提示。",
   "Description": "在多玛方城战的原生提示框中查看出牌与吃碰杠建议。悬停手牌可预览听牌和余张，支持振听、无役提醒及 MJAI 牌谱导出。\n\n首次使用时输入 /ichihime，点击「下载 Mortal-S42」从项目仓库单独下载模型（43.67 MB）。下载后在本机离线分析。",
-  "Changelog": "- 在原生提示框或独立悬浮窗中显示出牌建议、向听数和进张数。\n- 高亮候选手牌和操作菜单，预演吃碰后的出牌。\n- 支持听牌预览、余张计数、宝牌扫光、振听和无役提醒。\n- 在 /ichihime 中单独下载 Mortal-S42 模型，支持复制本局 MJAI 牌谱。"
+  "Changelog": "- 在插件安装器中显示多玛一姬图标。\n- 在原生提示框或独立悬浮窗中显示出牌建议、向听数和进张数。\n- 高亮候选手牌和操作菜单，预演吃碰后的出牌。\n- 支持听牌预览、余张计数、宝牌扫光、振听和无役提醒。\n- 在 /ichihime 中单独下载 Mortal-S42 模型，支持复制本局 MJAI 牌谱。"
 }
