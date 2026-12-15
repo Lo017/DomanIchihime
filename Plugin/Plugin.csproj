@@ -1,0 +1,26 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+    <PropertyGroup>
+        <AssemblyName>DomanIchihime</AssemblyName>
+        <RootNamespace>DomanIchihime</RootNamespace>
+        <Version>0.1.0.13</Version>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <PythonVersion>3.13.17</PythonVersion>
+        <DomaEncoderPath Condition="'$(DomaEncoderPath)' == ''">../Native/target/release/doma_encoder.dll</DomaEncoderPath>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../Core/Core.csproj"/>
+        <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" GeneratePathProperty="true"/>
+        <PackageDownload Include="python" Version="[$(PythonVersion)]"/>
+        <None Include="DomanIchihime.json;DalamudPackager.targets"/>
+        <PluginAsset Include="$(DomaEncoderPath)" Link="doma_encoder.dll"/>
+        <PluginAsset Include="../Native/Mortal-LICENSE.txt" Link="Mortal-LICENSE.txt"/>
+        <PluginAsset Include="../README.md" Link="README.md"/>
+        <PluginAsset Include="$(NuGetPackageRoot)python/$(PythonVersion)/tools/python3.dll;$(NuGetPackageRoot)python/$(PythonVersion)/tools/python313.dll;$(NuGetPackageRoot)python/$(PythonVersion)/tools/vcruntime140*.dll"
+                     Link="%(Filename)%(Extension)"/>
+        <PluginAsset Include="$(NuGetPackageRoot)python/$(PythonVersion)/tools/LICENSE.txt" Link="Python-LICENSE.txt"/>
+        <PluginAsset Include="$(PkgMicrosoft_ML_OnnxRuntime)/runtimes/win-x64/native/onnxruntime.dll" Link="onnxruntime.dll"/>
+        <PluginAsset Include="$(PkgMicrosoft_ML_OnnxRuntime)/LICENSE" Link="ONNXRuntime-LICENSE.txt"/>
+        <PluginAsset Include="$(PkgMicrosoft_ML_OnnxRuntime)/ThirdPartyNotices.txt" Link="ONNXRuntime-ThirdPartyNotices.txt"/>
+        <None Include="@(PluginAsset)" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+</Project>

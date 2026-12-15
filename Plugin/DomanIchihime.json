@@ -1,0 +1,8 @@
+{
+  "Name": "多玛一姬",
+  "Author": "DomanIchihime",
+  "ApplicableVersion": "any",
+  "Punchline": "查看多玛方城战的手牌、牌谱与出牌建议。",
+  "Description": "输入 /ichihime 下载 Mortal-S42 模型、设置牌桌高亮、原生提示框或独立建议窗，或复制本局 MJAI 牌谱。从配牌开始记录本局，在手牌和操作菜单上显示建议。",
+  "Changelog": "- 普通宝牌和红宝牌以淡白色斜光从左上向右下扫过牌面。\n- 手牌悬停计数改为「余 N」。"
+}

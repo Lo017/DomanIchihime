@@ -1,0 +1,17 @@
+<Project>
+    <Target Name="PackagePlugin" AfterTargets="Build">
+        <PropertyGroup>
+            <MakePluginZip Condition="'$(Configuration)' == 'Release'">true</MakePluginZip>
+        </PropertyGroup>
+        <ItemGroup>
+            <PluginFile Include="$(AssemblyName).dll;$(AssemblyName).json;DomanIchihime.Core.dll"/>
+            <PluginFile Include="@(RuntimeCopyLocalItems->WithMetadataValue('CopyLocal', 'true')->'%(Filename)%(Extension)')"/>
+            <PluginFile Include="@(PluginAsset->'%(Link)')"/>
+        </ItemGroup>
+        <DalamudPackager ProjectDir="$(ProjectDir)"
+                         OutputPath="$(OutputPath)"
+                         AssemblyName="$(AssemblyName)"
+                         MakeZip="$(MakePluginZip)"
+                         Include="@(PluginFile)"/>
+    </Target>
+</Project>

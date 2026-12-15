@@ -1,0 +1,15 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[*.cs]
+dotnet_naming_rule.constants_must_be_uppercase.symbols = constants
+dotnet_naming_rule.constants_must_be_uppercase.style = all_caps
+dotnet_naming_rule.constants_must_be_uppercase.severity = warning
+dotnet_naming_symbols.constants.applicable_kinds = field, local
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_style.all_caps.capitalization = all_upper
+dotnet_naming_style.all_caps.word_separator = _

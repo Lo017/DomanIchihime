@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="Core/Core.csproj" />
+  <Project Path="Plugin/Plugin.csproj" />
+</Solution>
