@@ -2,7 +2,7 @@
     <PropertyGroup>
         <AssemblyName>DomanIchihime</AssemblyName>
         <RootNamespace>DomanIchihime</RootNamespace>
-        <Version>0.1.0.13</Version>
+        <Version>0.1.0.14</Version>
         <ImplicitUsings>enable</ImplicitUsings>
         <PythonVersion>3.13.17</PythonVersion>
         <DomaEncoderPath Condition="'$(DomaEncoderPath)' == ''">../Native/target/release/doma_encoder.dll</DomaEncoderPath>
@@ -15,6 +15,8 @@
         <PluginAsset Include="$(DomaEncoderPath)" Link="doma_encoder.dll"/>
         <PluginAsset Include="../Native/Mortal-LICENSE.txt" Link="Mortal-LICENSE.txt"/>
         <PluginAsset Include="../README.md" Link="README.md"/>
+        <PluginAsset Include="../LICENSE" Link="LICENSE"/>
+        <PluginAsset Include="../THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md"/>
         <PluginAsset Include="$(NuGetPackageRoot)python/$(PythonVersion)/tools/python3.dll;$(NuGetPackageRoot)python/$(PythonVersion)/tools/python313.dll;$(NuGetPackageRoot)python/$(PythonVersion)/tools/vcruntime140*.dll"
                      Link="%(Filename)%(Extension)"/>
         <PluginAsset Include="$(NuGetPackageRoot)python/$(PythonVersion)/tools/LICENSE.txt" Link="Python-LICENSE.txt"/>

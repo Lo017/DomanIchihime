@@ -14,7 +14,7 @@ public static class ModelStore
         }
 
         using var response = await client.GetAsync(
-            "https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/2f7ad48bc29dadd9805b1897f3c5b97b76c0d41a/model.onnx",
+            "https://raw.githubusercontent.com/Lo017/DomanIchihime/957e7a4dde6bd12cd1d64a29c7925d9750c7f939/models/Mortal-S42/model.onnx",
             HttpCompletionOption.ResponseHeadersRead, cancellation).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
         if (response.Content.Headers.ContentLength is { } size && size != SIZE)
