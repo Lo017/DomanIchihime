@@ -49,7 +49,7 @@ https://raw.githubusercontent.com/Lo017/DalamudPlugin/main/repo.json
 
 ## 项目架构
 
-```
+```text
 DomanIchihime/
 ├── Core/
 │   ├── ActionRecord.cs             —— 牌局动作记录
