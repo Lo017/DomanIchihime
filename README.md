@@ -46,3 +46,48 @@ https://raw.githubusercontent.com/Lo017/DalamudPlugin/main/repo.json
 ## 授权与致谢
 
 多玛一姬采用 [AGPL-3.0-or-later](LICENSE) 许可。模型权重采用 [Apache-2.0](models/Mortal-S42/LICENSE) 许可。依赖来源及致谢见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
+## 项目架构
+
+```
+DomanIchihime/
+├── Core/
+│   ├── ActionRecord.cs             —— 牌局动作记录
+│   ├── Decision.cs                 —— 可选操作筛选、排序与决策有效性检查
+│   ├── ModelStore.cs               —— 模型下载、本地读取与完整性校验
+│   ├── OpenYaku.cs                 —— 副露后的荣和、自摸与役种判定
+│   ├── Replay.cs                   —— 牌局还原、手牌追踪与 MJAI 牌谱生成
+│   ├── Round.cs                    —— 局况、座次与玩家编号换算
+│   ├── Session.cs                  —— 牌局生命周期、状态同步与一致性检查
+│   ├── Snapshot.cs                 —— 牌桌状态快照与手牌位置映射
+│   ├── Suggestion.cs               —— 操作建议、向听数与进张信息
+│   ├── Tile.cs                     —— 牌面编码、名称与赤宝牌转换
+│   ├── Core.csproj                 —— 核心逻辑项目
+│   └── packages.lock.json          —— NuGet 依赖版本锁定
+├── Plugin/
+│   ├── Plugin.cs                   —— 插件生命周期、指令与游戏事件
+│   ├── Advisor.cs                  —— 模型加载、异步决策与听牌预览
+│   ├── Mortal.cs                   —— 原生编码器调用、ONNX 推理与手牌分析
+│   ├── TableReader.cs              —— 游戏牌桌数据读取与状态快照生成
+│   ├── TableOverlay.cs             —— 牌桌高亮、场损及振听等提示
+│   ├── AdviceWindow.cs             —— 出牌建议、向听数与进张显示
+│   ├── SettingsWindow.cs           —— 插件设置、模型管理与牌谱导出
+│   ├── HighlightSettings.cs        —— 高亮、提示与界面配置
+│   ├── Plugin.csproj               —— 插件项目、版本声明与运行库依赖
+│   ├── DomanIchihime.json          —— Dalamud 插件清单
+│   ├── DalamudPackager.targets     —— 插件打包规则
+│   └── packages.lock.json          —— NuGet 依赖版本锁定
+├── Native/
+│   ├── src/
+│   │   └── lib.rs                  —— MJAI 牌谱编码、向听数与有效牌计算
+│   ├── Cargo.toml                  —— Rust 编码器项目与依赖声明
+│   ├── Cargo.lock                  —— Rust 依赖版本锁定
+│   └── Mortal-LICENSE.txt          —— Mortal 许可证
+├── models/
+│   └── Mortal-S42/
+│       ├── model.onnx              —— Mortal-S42 模型权重
+│       └── LICENSE                 —— 模型许可证
+└── images/
+    ├── icon.png                    —— 插件图标
+    └── preview_main.png            —— 游戏内界面预览
+```
